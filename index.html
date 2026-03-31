@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sweden One-Off Email Campaigns Dashboard</title>
+  <style>
+    :root{--blue:#006AA7;--yellow:#FECC02;--card-bg:#ffffff;--surface:#f4f7fb;--border:#e2e8f0;--text:#1e293b;--muted:#64748b;--green:#22c55e;--red:#ef4444;--orange:#f97316}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--surface);color:var(--text);min-height:100vh}
+    .header{background:var(--blue);color:white;padding:28px 40px 24px;position:relative;overflow:hidden}
+    .header::after{content:'';position:absolute;bottom:0;left:0;right:0;height:6px;background:var(--yellow)}
+    .header-inner{max-width:1300px;margin:0 auto;display:flex;align-items:center;gap:20px}
+    .flag svg{width:72px;height:48px;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+    .header-text h1{font-size:1.7rem;font-weight:700}
+    .header-text .subtitle{margin-top:4px;font-size:.95rem;opacity:.85;display:flex;align-items:center;gap:8px}
+    .badge{background:var(--yellow);color:var(--blue);font-weight:700;font-size:.72rem;padding:2px 9px;border-radius:20px;text-transform:uppercase}
+    .meta{margin-left:auto;text-align:right;font-size:.85rem;opacity:.8}
+    .container{max-width:1300px;margin:0 auto;padding:32px 40px 60px}
+    .section-label{font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:14px}
+    .avg-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-bottom:40px}
+    .avg-card{background:var(--card-bg);border-radius:12px;padding:18px 14px 14px;border:1px solid var(--border);text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.06);transition:transform .15s}
+    .avg-card:hover{transform:translateY(-2px)}
+    .avg-card .icon{font-size:1.4rem;margin-bottom:6px}
+    .avg-card .val{font-size:1.55rem;font-weight:800;color:var(--blue);line-height:1}
+    .avg-card .lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-top:5px;font-weight:600}
+    .avg-card .rate{font-size:.78rem;color:var(--green);font-weight:600;margin-top:4px}
+    .avg-card.bounced .val{color:var(--red)}
+    .avg-card.spam .val{color:var(--orange)}
+    .totals-strip{background:linear-gradient(135deg,var(--blue),#0084cc);border-radius:12px;padding:18px 28px;display:flex;align-items:center;margin-bottom:40px;color:white}
+    .t-item{flex:1;text-align:center;border-right:1px solid rgba(255,255,255,.2);padding:0 16px}
+    .t-item:last-child{border-right:none}
+    .t-val{font-size:1.5rem;font-weight:800}
+    .t-lbl{font-size:.7rem;text-transform:uppercase;letter-spacing:.8px;opacity:.75;margin-top:3px}
+    .table-wrap{background:var(--card-bg);border-radius:14px;border:1px solid var(--border);overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    table{width:100%;border-collapse:collapse;font-size:.875rem}
+    thead th{background:#f8fafc;padding:13px 16px;text-align:left;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap}
+    thead th.num{text-align:right}
+    tbody tr{border-bottom:1px solid var(--border);transition:background .12s}
+    tbody tr:last-child{border-bottom:none}
+    tbody tr:hover{background:#f0f7ff}
+    tbody td{padding:14px 16px;vertical-align:middle}
+    tbody td.num{text-align:right;font-variant-numeric:tabular-nums}
+    .cn{font-weight:600;color:var(--text);max-width:260px}
+    .sl{font-size:.78rem;color:var(--muted);margin-top:2px;max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .sd{color:var(--muted);white-space:nowrap;font-size:.82rem}
+    .sn{font-weight:600;font-variant-numeric:tabular-nums}
+    .rp{display:inline-block;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:10px;margin-left:4px}
+    .rh{background:#dcfce7;color:#16a34a}
+    .rm{background:#fef9c3;color:#ca8a04}
+    .rl{background:#fee2e2;color:#dc2626}
+    .z{color:#cbd5e1}
+    .footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:48px;padding-bottom:20px}
+  </style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="flag">
+      <svg viewBox="0 0 16 10" xmlns="http://www.w3.org/2000/svg">
+        <rect width="16" height="10" fill="#006AA7"/>
+        <rect x="5" width="2" height="10" fill="#FECC02"/>
+        <rect y="4" width="16" height="2" fill="#FECC02"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Sweden &#8212; Email Campaign Dashboard</h1>
+      <div class="subtitle"><span class="badge">One-Off Sends</span><span>&#197;derbr&#229;cksklinikerna &middot; Pabau Broadcasts &middot; All completed campaigns</span></div>
+    </div>
+    <div class="meta"><div>7 campaigns analysed</div><div>Feb &#8211; Mar 2026</div><div style="margin-top:4px;font-size:.78rem">Generated 31/03/2026</div></div>
+  </div>
+</div>
+<div class="container">
+  <div class="section-label">Aggregate totals across all 7 campaigns</div>
+  <div class="totals-strip">
+    <div class="t-item"><div class="t-val">16,799</div><div class="t-lbl">Total Sent</div></div>
+    <div class="t-item"><div class="t-val">15,068</div><div class="t-lbl">Total Delivered</div></div>
+    <div class="t-item"><div class="t-val">7,711</div><div class="t-lbl">Total Opened</div></div>
+    <div class="t-item"><div class="t-val">483</div><div class="t-lbl">Total Clicks</div></div>
+    <div class="t-item"><div class="t-val">1,723</div><div class="t-lbl">Total Bounced</div></div>
+    <div class="t-item"><div class="t-val">0</div><div class="t-lbl">Unsubscribers</div></div>
+    <div class="t-item"><div class="t-val">1</div><div class="t-lbl">Spam Reports</div></div>
+  </div>
+  <div class="section-label">Average performance per campaign</div>
+  <div class="avg-grid">
+    <div class="avg-card"><div class="icon">&#128228;</div><div class="val">2,400</div><div class="lbl">Avg Sent</div></div>
+    <div class="avg-card"><div class="icon">&#128236;</div><div class="val">2,153</div><div class="lbl">Avg Delivered</div><div class="rate">89.7% delivery</div></div>
+    <div class="avg-card"><div class="icon">&#128065;</div><div class="val">1,102</div><div class="lbl">Avg Opened</div><div class="rate">51.2% open rate</div></div>
+    <div class="avg-card"><div class="icon">&#128433;</div><div class="val">69</div><div class="lbl">Avg Clicks</div><div class="rate">3.2% CTR</div></div>
+    <div class="avg-card bounced"><div class="icon">&#8617;</div><div class="val">246</div><div class="lbl">Avg Bounced</div></div>
+    <div class="avg-card"><div class="icon">&#128683;</div><div class="val">0</div><div class="lbl">Avg Unsubs</div></div>
+    <div class="avg-card spam"><div class="icon">&#9888;</div><div class="val">0.14</div><div class="lbl">Avg Spam</div></div>
+  </div>
+  <div class="section-label">All campaigns &#8212; detailed breakdown</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Campaign</th><th>Sent Date</th><th class="num">Sent</th><th class="num">Delivered</th><th class="num">Opened</th><th class="num">Open Rate</th><th class="num">Clicks</th><th class="num">CTR</th><th class="num">Bounced</th><th class="num">Unsubs</th><th class="num">Spam</th></tr></thead>
+      <tbody>
+        <tr><td style="color:var(--muted);font-size:.8rem">1</td><td><div class="cn">Uge 14 &#8211; Previous patients &#8211; segment 2</div><div class="sl">Spara 2.000 kr. p&#229; &#229;derbr&#229;cksbehandling &#8211; boka f&#246;re den 15 april</div></td><td class="sd">30/03/2026</td><td class="num sn">3,239</td><td class="num sn">2,698</td><td class="num sn">1,073</td><td class="num"><span class="rp rh">39.8%</span></td><td class="num sn">119</td><td class="num"><span class="rp rm">4.4%</span></td><td class="num sn" style="color:var(--red)">568</td><td class="num z">0</td><td class="num z">0</td></tr>
+        <tr><td style="color:var(--muted);font-size:.8rem">2</td><td><div class="cn">Uge 13 &#8211; Tidligere patienter 2021</div><div class="sl">Spara 2.000 kr. p&#229; &#229;derbr&#229;cksbehandling &#8211; boka f&#246;re den 15 april</div></td><td class="sd">24/03/2026</td><td class="num sn">3,206</td><td class="num sn">2,627</td><td class="num sn">1,231</td><td class="num"><span class="rp rh">46.9%</span></td><td class="num sn">55</td><td class="num"><span class="rp rl">2.1%</span></td><td class="num sn" style="color:var(--red)">605</td><td class="num z">0</td><td class="num z">0</td></tr>
+        <tr><td style="color:var(--muted);font-size:.8rem">3</td><td><div class="cn">Uge 13 &#8211; FU uden behandling 2025</div><div class="sl">F&#229; snygga ben till sommaren &#8211; spara 2.000 kr p&#229; din &#229;derbr&#229;cksbehandling</div></td><td class="sd">24/03/2026</td><td class="num sn">360</td><td class="num sn">345</td><td class="num sn">174</td><td class="num"><span class="rp rh">50.4%</span></td><td class="num sn">1</td><td class="num"><span class="rp rl">0.3%</span></td><td class="num sn">2</td><td class="num z">0</td><td class="num z">0</td></tr>
+        <tr><td style="color:var(--muted);font-size:.8rem">4</td><td><div class="cn">17/3 &#8211; Resend &#8211; 5 stycken SuperPresentkort</div><div class="sl">P&#229;minnelse &#8211; boka din tid inf&#246;r sommaren</div></td><td class="sd">18/03/2026</td><td class="num sn">2,068</td><td class="num sn">1,963</td><td class="num sn">1,121</td><td class="num"><span class="rp rh">57.1%</span></td><td class="num sn">101</td><td class="num"><span class="rp rm">5.1%</span></td><td class="num sn">24</td><td class="num z">0</td><td class="num z">0</td></tr>
+        <tr><td style="color:var(--muted);font-size:.8rem">5</td><td><div class="cn">Copy of Mail 2 &#8211; 5 stycken SuperPresentkort</div><div class="sl">L&#228;gre pris p&#229; &#229;derbr&#229;cksbehandling &#8211; bli fri inf&#246;r sommaren</div></td><td class="sd">13/03/2026</td><td class="num sn">5,826</td><td class="num sn">5,436</td><td class="num sn">2,889</td><td class="num"><span class="rp rh">53.1%</span></td><td class="num sn">115</td><td class="num"><span class="rp rm">2.1%</span></td><td class="num sn" style="color:var(--red)">431</td><td class="num z">0</td><td class="num" style="color:var(--orange);font-weight:600">1</td></tr>
+        <tr><td style="color:var(--muted);font-size:.8rem">6</td><td><div class="cn">5 stycken SuperPresentkort &#225; 1 000 kr</div><div class="sl">L&#228;gre pris p&#229; &#229;derbr&#229;cksbehandling &#8211; bli fri inf&#246;r sommaren</div></td><td class="sd">09/03/2026</td><td class="num sn">2,099</td><td class="num sn">1,998</td><td class="num sn">1,222</td><td class="num"><span class="rp rh">61.2%</span></td><td class="num sn">91</td><td class="num"><span class="rp rm">4.6%</span></td><td class="num sn">93</td><td class="num z">0</td><td class="num z">0</td></tr>
+        <tr><td style="color:var(--muted);font-size:.8rem">7</td><td><div class="cn">Konverterer facebook leads til forunders&#246;kninger</div><div class="sl">S&#228;g hejd&#229; till &#229;derbr&#229;cken innan bads&#228;songen &#9728;</div></td><td class="sd">26/02/2026</td><td class="num sn">1</td><td class="num sn">1</td><td class="num sn">1</td><td class="num"><span class="rp rh">100%</span></td><td class="num sn">1</td><td class="num"><span class="rp rh">100%</span></td><td class="num z">0</td><td class="num z">0</td><td class="num z">0</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer">Data sourced from Pabau Broadcasts &middot; Sweden (SE) &middot; One-off sends only &middot; Generated 31 March 2026<br>Open rate = Opened / Delivered &nbsp;|&nbsp; CTR = Clicks / Delivered &nbsp;|&nbsp; Averages include all 7 campaigns</div>
+</div>
+</body>
+</html>
